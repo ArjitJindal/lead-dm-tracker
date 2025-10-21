@@ -34,7 +34,15 @@ Lead DM Tracker is a lightweight CRM built for indie creators and solo founders 
    poetry run uvicorn backend.app.main:app --reload
    ```
 
-3. **Environment variables** (optional but recommended)
+3. **Apply the database schema**
+
+   ```bash
+   poetry run alembic -c backend/alembic.ini upgrade head
+   ```
+
+   This runs the generated Alembic migration to create tables for users, leads, DMs, tags, reminders, activities, and subscriptions.
+
+4. **Environment variables** (optional but recommended)
 
    Create a `.env` file with:
 
@@ -45,7 +53,7 @@ Lead DM Tracker is a lightweight CRM built for indie creators and solo founders 
    STRIPE_SECRET_KEY=<stripe-key>
    ```
 
-4. **Explore the docs**
+5. **Explore the docs**
 
    Once running, open [http://localhost:8000/docs](http://localhost:8000/docs) to try the interactive OpenAPI explorer.
 
@@ -82,6 +90,18 @@ backend/
 
 - `SyncService` uses plug-and-play adapters to add new DM providers (Instagram, email, etc.).
 - Background jobs, services, and routers are decoupled for microservice-friendly extraction.
+
+## Frontend workspace
+
+A React + Vite dashboard lives under `frontend/` to visualise the CRM data:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Configure `VITE_API_BASE_URL` (defaults to `http://localhost:8000/api`) to point at your running FastAPI instance. The UI includes a kanban pipeline, DM timeline, reminder list, and activity feed backed by the new API surface.
 
 ## Testing
 
